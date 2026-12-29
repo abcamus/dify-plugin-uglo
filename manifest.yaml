@@ -34,3 +34,4 @@ repo: https://github.com/abcamus/dify-plugin-uglo
 network:
   domains:
     - api.uglohub.com
+    - uglohub.com
