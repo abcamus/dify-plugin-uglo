@@ -1,0 +1,40 @@
+identity:
+  name: read_file
+  author: uglo
+  label:
+    en_US: Read File
+    zh_Hans: 读取文件
+description:
+  human:
+    en_US: Read text content from a cloud file using its uglo:// URI.
+    zh_Hans: 通过 uglo:// 地址读取云文件文本内容。
+  llm: Read a text file from a connected cloud drive using a uglo://<driveId>/<path> URI returned by search_all_files.
+parameters:
+  - name: uri
+    type: string
+    required: true
+    label:
+      en_US: File URI
+      zh_Hans: 文件 URI
+    human_description:
+      en_US: Uglo file URI, e.g. uglo://drive-id/Documents/notes.md
+      zh_Hans: Uglo 文件 URI，例如 uglo://drive-id/Documents/notes.md
+    llm_description: Uglo file URI (uglo://<driveId>/<path>) returned by search_all_files.
+    form: llm
+  - name: max_length
+    type: number
+    required: false
+    default: 50000
+    min: 1
+    max: 1000000
+    label:
+      en_US: Max Length
+      zh_Hans: 最大长度
+    human_description:
+      en_US: Maximum bytes to read (default 50000).
+      zh_Hans: 最多读取的字节数（默认 50000）。
+    llm_description: Maximum bytes to read, default 50000.
+    form: llm
+extra:
+  python:
+    source: tools/read_file.py

@@ -1,0 +1,63 @@
+identity:
+  name: list_files
+  author: uglo
+  label:
+    en_US: List Files
+    zh_Hans: 列出文件
+description:
+  human:
+    en_US: List files and folders in a cloud drive folder.
+    zh_Hans: 列出云盘目录下的文件和文件夹。
+  llm: List files and folders in a specific Uglo cloud drive folder. Requires the drive type (google, onedrive, dropbox, box, baidu, aliyun, quark, s3, webdav, etc.).
+parameters:
+  - name: type
+    type: string
+    required: true
+    label:
+      en_US: Drive Type
+      zh_Hans: 云盘类型
+    human_description:
+      en_US: Provider type, e.g. google, onedrive, dropbox, baidu, aliyun, s3, webdav.
+      zh_Hans: 云盘类型，如 google、onedrive、dropbox、baidu、aliyun、s3、webdav。
+    llm_description: Cloud drive type, e.g. google, onedrive, dropbox, box, baidu, aliyun, quark, s3, webdav.
+    form: llm
+  - name: path
+    type: string
+    required: false
+    default: /
+    label:
+      en_US: Folder Path
+      zh_Hans: 目录路径
+    human_description:
+      en_US: Folder path starting with /.
+      zh_Hans: 以 / 开头的目录路径。
+    llm_description: Folder path starting with /, default /.
+    form: llm
+  - name: drive_id
+    type: string
+    required: false
+    label:
+      en_US: Drive ID
+      zh_Hans: 云盘实例 ID
+    human_description:
+      en_US: Optional connected drive instance id.
+      zh_Hans: 可选的云盘实例 ID。
+    llm_description: Optional connected drive instance id when multiple instances of the same type exist.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 50
+    min: 1
+    max: 200
+    label:
+      en_US: Limit
+      zh_Hans: 数量上限
+    human_description:
+      en_US: Maximum entries to return (1-200).
+      zh_Hans: 最多返回的条目数（1-200）。
+    llm_description: Maximum entries to return, default 50, max 200.
+    form: llm
+extra:
+  python:
+    source: tools/list_files.py

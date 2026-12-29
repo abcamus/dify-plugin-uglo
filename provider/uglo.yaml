@@ -1,0 +1,35 @@
+identity:
+  author: uglo
+  name: uglo
+  label:
+    en_US: Uglo
+    zh_Hans: Uglo
+  description:
+    en_US: "Connect Dify to Uglo, the unified gateway for 20 cloud storage services."
+    zh_Hans: "把 Dify 连接到 Uglo，统一访问 20 个云存储服务。"
+  icon: icon.svg
+  tags:
+    - productivity
+    - cloud-storage
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Uglo API Key
+      zh_Hans: Uglo API 密钥
+    placeholder:
+      en_US: sk-... or ag-...
+      zh_Hans: sk-... 或 ag-...
+    help:
+      en_US: "Create an API key or scoped agent token (ag-) in the Uglo Dashboard at https://uglohub.com/dashboard."
+      zh_Hans: "在 Uglo 控制台 https://uglohub.com/dashboard 创建 API Key 或受限 Agent 令牌（ag-）。"
+    url: https://uglohub.com/dashboard
+tools:
+  - tools/list_drives.yaml
+  - tools/search_all_files.yaml
+  - tools/list_files.yaml
+  - tools/read_file.yaml
+extra:
+  python:
+    source: provider/uglo.py

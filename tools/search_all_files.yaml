@@ -1,0 +1,40 @@
+identity:
+  name: search_all_files
+  author: uglo
+  label:
+    en_US: Search All Drives
+    zh_Hans: 跨云盘搜索
+description:
+  human:
+    en_US: Search files across every cloud drive connected to Uglo.
+    zh_Hans: 在所有已连接的云盘中搜索文件。
+  llm: Search across all connected Uglo cloud drives and return matching files with driveId, path, name, size and URI. Use read_file with the returned uglo:// URI to read a match.
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Query
+      zh_Hans: 搜索词
+    human_description:
+      en_US: File name or keyword to search for.
+      zh_Hans: 要搜索的文件名或关键词。
+    llm_description: File name or keyword to search for across all connected cloud drives.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 50
+    label:
+      en_US: Limit
+      zh_Hans: 数量上限
+    human_description:
+      en_US: Maximum results to return (1-50).
+      zh_Hans: 最多返回的结果数（1-50）。
+    llm_description: Maximum results to return, default 20, max 50.
+    form: llm
+extra:
+  python:
+    source: tools/search_all_files.py

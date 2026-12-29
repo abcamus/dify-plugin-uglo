@@ -1,0 +1,15 @@
+identity:
+  name: list_drives
+  author: uglo
+  label:
+    en_US: List Connected Drives
+    zh_Hans: 列出已连接云盘
+description:
+  human:
+    en_US: List cloud storage drives connected to your Uglo account.
+    zh_Hans: 列出已连接到 Uglo 账号的云存储实例。
+  llm: List connected Uglo cloud storage drives (id, cloudType, name, authType). Use this before file operations when you need a specific drive instance id.
+parameters: []
+extra:
+  python:
+    source: tools/list_drives.py
