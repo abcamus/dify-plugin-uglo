@@ -10,7 +10,7 @@ identity:
   icon: icon.svg
   tags:
     - productivity
-    - cloud-storage
+    - utilities
 credentials_for_provider:
   api_key:
     type: secret-input
